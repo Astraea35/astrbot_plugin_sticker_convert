@@ -1,0 +1,474 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  --bg: var(--astrbot-color-background, #f6f7f9);
+  --surface: var(--astrbot-color-surface, #fff);
+  --text: var(--astrbot-color-text, #1d242b);
+  --muted: var(--astrbot-color-text-secondary, #65707a);
+  --line: var(--astrbot-color-border, #d8dde2);
+  --primary: var(--astrbot-color-primary, #2676d9);
+  --primary-text: var(--astrbot-color-on-primary, #fff);
+  --danger: var(--astrbot-color-error, #c73535);
+  --soft-primary: color-mix(in srgb, var(--primary) 10%, var(--surface));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 280px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  min-height: 2.5rem;
+  border: 1px solid var(--primary);
+  border-radius: 0.55rem;
+  padding: 0.45rem 0.85rem;
+  background: var(--primary);
+  color: var(--primary-text);
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.96);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 42%, transparent);
+  outline-offset: 2px;
+}
+
+button.secondary {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+
+button.danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #fff;
+}
+
+main {
+  width: min(78rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.25rem 0 2.5rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.2rem;
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  line-height: 1.16;
+}
+
+h2 {
+  font-size: 1.12rem;
+}
+
+h3 {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.page-header,
+.binding-summary,
+.section-heading,
+.pagination,
+.preview-actions,
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.page-header {
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  margin-bottom: 0.2rem;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.summary,
+.muted {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.panel,
+.binding-summary,
+.gallery-panel,
+.preview-panel {
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--surface);
+}
+
+.panel {
+  padding: 1rem;
+}
+
+.binding-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1rem;
+}
+
+.binding-panel > div {
+  min-width: 0;
+}
+
+.binding-code {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.binding-code code {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--soft-primary);
+  color: var(--text);
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.notice {
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+}
+
+.notice.error {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--line));
+  color: var(--danger);
+}
+
+.binding-summary {
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(8rem, 0.35fr) auto;
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.toolbar label {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 2.55rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.album-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(18rem, 0.85fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.gallery-panel,
+.preview-panel {
+  padding: 1rem;
+}
+
+.section-heading {
+  align-items: baseline;
+  margin-bottom: 0.8rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery li {
+  min-width: 0;
+}
+
+.item-card {
+  display: grid;
+  gap: 0.55rem;
+  height: 100%;
+  padding: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--surface);
+}
+
+.item-card.selected {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.thumb-button {
+  display: grid;
+  width: 100%;
+  min-height: 8rem;
+  place-items: center;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0;
+  background:
+    linear-gradient(45deg, color-mix(in srgb, var(--line) 32%, transparent) 25%, transparent 25% 75%, color-mix(in srgb, var(--line) 32%, transparent) 75%),
+    linear-gradient(45deg, color-mix(in srgb, var(--line) 32%, transparent) 25%, transparent 25% 75%, color-mix(in srgb, var(--line) 32%, transparent) 75%);
+  background-position: 0 0, 8px 8px;
+  background-size: 16px 16px;
+  color: var(--muted);
+}
+
+.thumb-button img {
+  display: block;
+  width: 100%;
+  height: 9rem;
+  object-fit: contain;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+}
+
+.item-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.item-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.item-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.item-actions button {
+  min-height: 2.2rem;
+  padding: 0.3rem 0.45rem;
+  font-size: 0.82rem;
+}
+
+.badge {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--soft-primary);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.preview-panel {
+  position: sticky;
+  top: 1rem;
+}
+
+.preview-empty {
+  display: grid;
+  min-height: 16rem;
+  place-items: center;
+  border: 1px dashed var(--line);
+  border-radius: 0.7rem;
+  padding: 1rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.preview-stage {
+  display: grid;
+  min-height: 14rem;
+  max-height: 32rem;
+  place-items: center;
+  overflow: auto;
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--bg) 75%, var(--surface));
+}
+
+.preview-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 32rem;
+  object-fit: contain;
+}
+
+.preview-actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-top: 0.8rem;
+}
+
+.pagination {
+  margin-top: 1rem;
+}
+
+.pagination span {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+dialog {
+  width: min(30rem, calc(100% - 2rem));
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  padding: 0;
+  background: var(--surface);
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 42%);
+}
+
+.dialog-card {
+  padding: 1rem;
+}
+
+.dialog-preview {
+  display: grid;
+  min-height: 10rem;
+  max-height: 18rem;
+  place-items: center;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--bg);
+}
+
+.dialog-preview img {
+  max-width: 100%;
+  max-height: 18rem;
+  object-fit: contain;
+}
+
+.dialog-actions {
+  justify-content: flex-end;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 62rem) {
+  .album-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 48rem) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .toolbar button {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 34rem) {
+  main {
+    width: min(100% - 1rem, 78rem);
+    padding-top: 0.75rem;
+  }
+
+  .binding-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .binding-panel > button {
+    width: 100%;
+  }
+
+  .toolbar,
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header,
+  .binding-summary {
+    align-items: flex-start;
+  }
+
+  .page-header > button,
+  .binding-summary > button {
+    flex: 0 0 auto;
+  }
+
+  .thumb-button img {
+    height: 11rem;
+  }
+}

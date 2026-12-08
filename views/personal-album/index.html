@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>个人表情相册</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">表情包转换</p>
+        <h1>个人表情相册</h1>
+        <p id="summary" class="summary" role="status" aria-live="polite">正在读取绑定状态…</p>
+      </div>
+      <button id="refresh" type="button" class="secondary" hidden>刷新</button>
+    </header>
+
+    <p id="error" class="notice error" role="alert" hidden></p>
+
+    <section id="binding-panel" class="panel binding-panel" aria-labelledby="binding-title">
+      <div>
+        <h2 id="binding-title">绑定聊天账号</h2>
+        <p>网页不会自动猜测平台账号。生成一次性绑定码后，请在 QQ 或 Telegram 中发送下面的命令。</p>
+      </div>
+      <button id="start-binding" type="button">生成绑定码</button>
+      <div id="binding-code" class="binding-code" hidden>
+        <p>请在 10 分钟内发送：</p>
+        <code id="bind-command"></code>
+        <p id="binding-expiry" class="muted"></p>
+        <p id="binding-wait" role="status">等待聊天确认，页面会自动检查。</p>
+        <button id="check-binding" type="button" class="secondary">立即检查</button>
+      </div>
+    </section>
+
+    <section id="album-panel" hidden>
+      <section class="binding-summary" aria-labelledby="identity-title">
+        <div>
+          <p class="eyebrow">当前浏览器会话</p>
+          <h2 id="identity-title">已绑定</h2>
+          <p id="identity-detail" class="muted"></p>
+        </div>
+        <button id="change-binding" type="button" class="secondary">更换绑定</button>
+      </section>
+
+      <form id="filters" class="toolbar" role="search">
+        <label>
+          <span>文件名</span>
+          <input id="query" type="search" maxlength="100" autocomplete="off" placeholder="输入文件名片段">
+        </label>
+        <label>
+          <span>类型</span>
+          <select id="kind">
+            <option value="all">全部</option>
+            <option value="static">静图</option>
+            <option value="animated">动图</option>
+          </select>
+        </label>
+        <button type="submit">查询</button>
+      </form>
+
+      <div class="album-layout">
+        <section class="gallery-panel" aria-labelledby="gallery-title">
+          <div class="section-heading">
+            <h2 id="gallery-title">收藏</h2>
+            <p id="page-summary" class="muted"></p>
+          </div>
+          <p id="loading" class="notice" role="status" hidden>正在读取相册…</p>
+          <p id="empty" class="notice" hidden></p>
+          <ul id="items" class="gallery"></ul>
+          <nav id="pagination" class="pagination" aria-label="相册分页" hidden>
+            <button id="previous" type="button" class="secondary">上一页</button>
+            <span id="page-label"></span>
+            <button id="next" type="button" class="secondary">下一页</button>
+          </nav>
+        </section>
+
+        <section class="preview-panel" aria-labelledby="preview-title">
+          <div class="section-heading">
+            <h2 id="preview-title">预览</h2>
+            <span id="preview-kind" class="badge" hidden></span>
+          </div>
+          <div id="preview-empty" class="preview-empty">选择一张表情查看原尺寸预览。</div>
+          <div id="preview" hidden>
+            <div id="preview-stage" class="preview-stage"></div>
+            <h3 id="preview-name"></h3>
+            <p id="preview-meta" class="muted"></p>
+            <div class="preview-actions">
+              <button id="play-preview" type="button" hidden>播放动图</button>
+              <button id="download-preview" type="button" class="secondary">下载原文件</button>
+              <button id="delete-preview" type="button" class="danger">删除</button>
+            </div>
+            <p id="preview-error" class="notice error" role="alert" hidden></p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <form method="dialog" class="dialog-card">
+      <h2 id="delete-title">删除这张表情？</h2>
+      <div id="delete-target-preview" class="dialog-preview"></div>
+      <p id="delete-name" class="muted"></p>
+      <p>此操作会删除当前账号在网页相册中的记录和原文件，聊天中的相册序号也会立即更新。</p>
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary">取消</button>
+        <button id="confirm-delete" value="confirm" class="danger">确认删除</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/api/plugin/page/bridge-sdk.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
